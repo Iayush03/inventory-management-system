@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+
+<div class="login-box">
+
+    <div class="login-icon">IMS</div>
+
+    <h1>Inventory Management</h1>
+    <p class="login-subtitle">Admin Login Portal</p>
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <label>Username</label>
+        <input type="text"
+               name="username"
+               placeholder="Enter username"
+               required>
+
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               placeholder="Enter password"
+               required>
+
+        <button type="submit" class="login-button">
+            Login to Dashboard
+        </button>
+
+    </form>
+<div style="text-align: center; margin: 20px 0;">
+    <p>New User? 
+        <a href="{{ url_for('register') }}">Create Account</a>
+    </p>
+</div>
+
+
+    <p class="demo-text">
+        Demo Username: admin<br>
+        Demo Password: admin123
+    </p>
+
+    <p class="footer-text">
+        Developed by Ayush Kumar Upadhyay
+    </p>
+
+</div>
+
+{% endblock %}
+<p>
+    New User?
+    <a href="{{ url_for('register') }}">Create Account</a>
+</p>

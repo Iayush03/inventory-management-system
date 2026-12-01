@@ -1,0 +1,59 @@
+.
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+
+<h1>Inventory Reports</h1>
+
+<div class="dashboard-cards">
+
+    <div class="card">
+        <h3>Total Revenue</h3>
+        <h2>₹{{ total_revenue }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Transactions</h3>
+        <h2>{{ total_transactions }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Stock Value</h3>
+        <h2>₹{{ total_stock_value }}</h2>
+    </div>
+
+</div>
+
+<h2>Sales Report</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Sale ID</th>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+            <th>Total Amount</th>
+            <th>Sale Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for sale in sales %}
+        <tr>
+            <td>{{ sale.id }}</td>
+            <td>{{ sale.product_name }}</td>
+            <td>{{ sale.quantity }}</td>
+            <td>₹{{ sale.unit_price }}</td>
+            <td>₹{{ sale.total_amount }}</td>
+            <td>{{ sale.sale_date }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No sales recorded yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

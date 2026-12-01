@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+
+<h1>Product Management</h1>
+
+<a class="btn" href="{{ url_for('add_product') }}">+ Add New Product</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>SKU</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Purchase Price</th>
+            <th>Selling Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.sku }}</td>
+            <td>{{ product.category }}</td>
+            <td>{{ product.quantity }}</td>
+            <td>₹{{ product.purchase_price }}</td>
+            <td>₹{{ product.selling_price }}</td>
+            <td>
+                <a href="{{ url_for('edit_product', product_id=product.id) }}">Edit</a>
+                |
+                <a href="{{ url_for('delete_product', product_id=product.id) }}"
+                   onclick="return confirm('Delete this product?')">Delete</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8">No products found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

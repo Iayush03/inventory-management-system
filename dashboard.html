@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<h1>Inventory Dashboard</h1>
+<p>Welcome to Inventory Management System.</p>
+
+<div class="dashboard-cards">
+    <div class="card">
+        <h3>Total Products</h3>
+        <h2>{{ total_products }}</h2>
+    </div>
+    <div class="card">
+        <h3>Total Stock</h3>
+        <h2>{{ total_stock }}</h2>
+    </div>
+    <div class="card">
+        <h3>Low Stock Products</h3>
+        <h2>{{ low_stock }}</h2>
+    </div>
+    <div class="card">
+        <h3>Total Sales</h3>
+        <h2>₹{{ total_sales }}</h2>
+    </div>
+</div>
+
+{% endblock %}

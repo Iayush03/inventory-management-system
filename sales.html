@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+{% block title %}Sales Management{% endblock %}
+{% block content %}
+
+<h1>Sales Management</h1>
+
+<div class="form-box">
+    <h3>Record New Sale</h3>
+
+    <form method="POST">
+        <label>Select Product</label>
+        <select name="product_id" required>
+            <option value="">Choose Product</option>
+            {% for product in products %}
+            <option value="{{ product.id }}">
+                {{ product.name }} - Stock: {{ product.quantity }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" min="1" required>
+
+        <label>Selling Price Per Unit (₹)</label>
+        <input type="number" name="unit_price" step="0.01" min="0" required>
+
+        <button type="submit">Complete Sale</button>
+    </form>
+</div>
+
+<h2>Sales History</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Sale ID</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+            <th>Total Amount</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sale in sales %}
+        <tr>
+            <td>{{ sale.id }}</td>
+            <td>{{ sale.product_name }}</td>
+            <td>{{ sale.quantity }}</td>
+            <td>₹{{ sale.unit_price }}</td>
+            <td>₹{{ sale.total_amount }}</td>
+            <td>{{ sale.sale_date }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No sales recorded yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+{% block title %}Stock Management{% endblock %}
+{% block content %}
+
+<h1>Stock Management</h1>
+
+<div class="form-box">
+    <h3>Update Stock</h3>
+
+    <form method="POST">
+        <label>Select Product</label>
+        <select name="product_id" required>
+            <option value="">Choose Product</option>
+            {% for product in products %}
+            <option value="{{ product.id }}">
+                {{ product.name }} (Current Stock: {{ product.quantity }})
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Movement Type</label>
+        <select name="movement_type" required>
+            <option value="IN">Stock In</option>
+            <option value="OUT">Stock Out</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" min="1" required>
+
+        <button type="submit">Update Stock</button>
+    </form>
+</div>
+
+{% endblock %}
